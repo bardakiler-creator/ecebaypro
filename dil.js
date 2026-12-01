@@ -14,7 +14,7 @@ const SOZ = {
   'Kartuşlar': ['Cartridges', 'Картриджи'], 'Hakkımızda': ['About us', 'О нас'], 'İletişim': ['Contact', 'Контакты'],
   'Ana menü': ['Main menu', 'Главное меню'], 'Menüyü aç': ['Open menu', 'Открыть меню'], 'Menüyü kapat': ['Close menu', 'Закрыть меню'],
   'Ecebay Profesyonel, başa dön': ['Ecebay Profesyonel, back to top', 'Ecebay Profesyonel, в начало'],
-  'Koku filmi': ['Scent film', 'Фильм об ароматах'], 'Kaydırın': ['Scroll', 'Прокрутите'],
+  'Koku filmi': ['Scent film', 'Фильм об ароматах'], 'Kaydırın': ['Scroll', 'Прокрутите'], 'Koku yayılıyor…': ['Scent is spreading…', 'Аромат распространяется…'],
   'Zamanlama': ['Scheduling', 'Расписание'], 'Model seçimi': ['Model selection', 'Выбор модели'],
   // film
   'Kaydırın, kokuyu takip edin.': ['Scroll and follow the scent.', 'Прокручивайте и следуйте за ароматом.'],

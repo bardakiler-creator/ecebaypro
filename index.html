@@ -22,7 +22,7 @@
 "address":{"@type":"PostalAddress","streetAddress":"Tahtakale Mah. Lilyum Sok. No: 3/2, Studyo24 Sitesi B Blok 190","addressLocality":"Avcılar","addressRegion":"İstanbul","addressCountry":"TR"},
 "sameAs":["https://www.instagram.com/ecebayprofesyonel/","https://www.facebook.com/ecebayprofesyonel"]}</script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="dil.js?v=2"></script>
+<script src="dil.js?v=3"></script>
 <link rel="alternate" hreflang="tr" href="https://ecebaypro.com/?lang=tr"><link rel="alternate" hreflang="en" href="https://ecebaypro.com/?lang=en"><link rel="alternate" hreflang="ru" href="https://ecebaypro.com/?lang=ru"><link rel="alternate" hreflang="x-default" href="https://ecebaypro.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,6 +152,29 @@ footer{background:var(--navy);color:#8b93a5;font-size:.8rem;padding:1.5rem var(-
 .fcap p{font-size:clamp(1.1rem,1.8vw,1.45rem)}
 .fcap.intro{left:50%;bottom:auto;top:50%;translate:-50% -50%;text-align:center;color:var(--ink);text-shadow:0 2px 30px #fff}
 .fcap.intro h2{font-size:clamp(2.8rem,8vw,7rem)}
+/* açılış: ECEBAY düşer, PROFESYONEL açılır, ekran alttan mavi kokuyla dolar (dolum = inen film) */
+@property --y{syntax:'<percentage>';inherits:true;initial-value:0%}
+#acilis{position:fixed;inset:0;z-index:9999;background:#fff;overflow:hidden;--y:0%;transition:opacity 1s ease,visibility 1s,--y .9s ease}
+#acilis.bitti{opacity:0;visibility:hidden}
+#acilis .kat{position:absolute;inset:0;display:grid;place-items:center}
+#acilis .mavi{background:linear-gradient(to top,#0b2a6b,#1d4ed8 55%,#5b8def);-webkit-mask:linear-gradient(to top,#000 calc(var(--y) - 5vh),transparent calc(var(--y) + 5vh));mask:linear-gradient(to top,#000 calc(var(--y) - 5vh),transparent calc(var(--y) + 5vh))}
+#acilis .mavi .ayaz{color:#fff}#acilis .mavi .ayaz span,#acilis .mavi .ayaz em{color:#dbe6ff}
+/* dolum çizgisinin üstündeki duman */
+#acilis .sis{position:absolute;left:-10%;right:-10%;bottom:calc(var(--y) - 6vh);height:16vh;pointer-events:none}
+#acilis .sis i{position:absolute;bottom:0;width:38vw;height:16vh;border-radius:50%;background:#5b8def;filter:blur(28px);opacity:.5;animation:sis 5s ease-in-out infinite alternate}
+#acilis .sis i:nth-child(1){left:0}#acilis .sis i:nth-child(2){left:30%;animation-delay:-1.6s;background:#7aa3f2}
+#acilis .sis i:nth-child(3){left:62%;animation-delay:-3.2s}
+@keyframes sis{from{transform:translate(-4vw,1.5vh) scale(1,.8)}to{transform:translate(4vw,-1.5vh) scale(1.15,1.1)}}
+#acilis .ayaz{text-align:center;color:var(--ink)}
+#acilis .ayaz b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.8rem,9vw,6rem);letter-spacing:.3em;margin-right:-.3em;line-height:1}
+#acilis .ayaz b s{display:inline-block;text-decoration:none;opacity:0;animation:dus .9s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes dus{from{opacity:0;transform:translateY(-55vh)}60%{opacity:1}to{opacity:1;transform:none}}
+#acilis .ayaz span{display:block;margin-top:.8rem;font-size:.74rem;font-weight:600;letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:var(--mute);opacity:0;animation:ac 1.1s ease 1s forwards}
+@keyframes ac{from{opacity:0;letter-spacing:0;margin-right:0}to{opacity:1;letter-spacing:.5em;margin-right:-.5em}}
+#acilis .ayaz em{display:block;margin-top:2.4rem;font-style:normal;font-size:.85rem;letter-spacing:.1em;color:var(--mute);font-variant-numeric:tabular-nums;opacity:0;animation:gel .8s ease 1.7s forwards}
+@keyframes gel{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.yukleniyor body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#acilis *{animation:none!important;opacity:1!important}}
 .fcap.son{left:50%;bottom:auto;top:15%;translate:-50% 0;text-align:center;max-width:none;text-shadow:0 0 40px #0008}
 .fcap.son h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(3rem,9vw,7.5rem);
   letter-spacing:.32em;margin:0 -.32em 0 0;text-transform:uppercase;color:#f6efe4}
@@ -299,6 +322,12 @@ footer{background:var(--navy);color:#8b93a5;font-size:.8rem;padding:1.5rem var(-
 </style>
 </head>
 <body>
+<div id="acilis" role="status" aria-label="Ecebay Profesyonel">
+  <div class="kat"><div class="ayaz"><b aria-hidden="true"><s style="--i:0">E</s><s style="--i:1">C</s><s style="--i:2">E</s><s style="--i:3">B</s><s style="--i:4">A</s><s style="--i:5">Y</s></b><span>Profesyonel</span><em class="ayuzde">Koku yayılıyor…</em></div></div>
+  <div class="sis" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="kat mavi" aria-hidden="true"><div class="ayaz"><b aria-hidden="true"><s style="--i:0">E</s><s style="--i:1">C</s><s style="--i:2">E</s><s style="--i:3">B</s><s style="--i:4">A</s><s style="--i:5">Y</s></b><span>Profesyonel</span><em class="ayuzde">Koku yayılıyor…</em></div></div>
+</div>
+<script>document.documentElement.classList.add('yukleniyor')</script>
 <canvas id="mist" aria-hidden="true"></canvas>
 
 <nav aria-label="Ana menü">
@@ -505,7 +534,7 @@ const VH_SN=16.4;   // filmin 1 saniyesi kaydırmada ekran boyunun %16,4'ü (8 s
   let no=0;
   const caps=SAHNE.map(s=>{const d=document.createElement('div');d.className='fcap'+(s.intro?' intro':'')+(s.son?' son':'');
     d.innerHTML=(s.intro||s.son?'':`<small>${String(++no).padStart(2,'0')} / ${String(kokuSay).padStart(2,'0')}</small>`)+`<h2>${s.h}</h2><p>${s.son?s.p:t(s.p)}</p>`;$('#fcaps').append(d);return d});
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){caps.forEach(c=>c.style.opacity=1);sec.style.height='auto';return}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){caps.forEach(c=>c.style.opacity=1);sec.style.height='auto';document.documentElement.classList.remove('yukleniyor');$('#acilis').classList.add('bitti');return}
   const sonKlip=KLIP[KLIP.length-1], TOPLAM=sonKlip.bas+sonKlip.sure;
   // gec: yazı klibin kaçıncı saniyesinde başlar; uzat: sonraki klibe kaç saniye taşar
   const aralik=SAHNE.map(s=>{const k=KLIP.find(k=>k.ad===s.klip)||{bas:-1,sure:0}, g=s.gec||0;
@@ -515,11 +544,17 @@ const VH_SN=16.4;   // filmin 1 saniyesi kaydırmada ekran boyunun %16,4'ü (8 s
   // dik ekranda (telefon) önceden kırpılmış 9:16 film: büyütme olmadan net (kırpma yolu video/fokus.txt)
   // ?v=süre: film her değiştiğinde tarayıcı eski videoyu önbellekten getirmesin
   const kaynak=(innerHeight>innerWidth?'video/film-dikey.mp4':v.dataset.src)+'?v='+TOPLAM.toFixed(2);
-  // sunucu parça parça okumayı destekliyor (sunucu.py): video hemen akmaya başlar;
-  // aynı anda tamamı arka planda iner, inince bellekteki kopyaya geçilir (ileri-geri atlarken ağ beklenmez, donma olmaz)
-  v.src=kaynak;
-  fetch(kaynak).then(r=>r.blob()).then(b=>{const t=v.currentTime; v.src=URL.createObjectURL(b);
-    v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true})}).catch(()=>{});
+  // film tamamen belleğe iner, sonra açılış ekranı kalkar: kaydırırken ağ beklenmez, donma olmaz
+  const t0=performance.now(), ac=()=>setTimeout(()=>{document.documentElement.classList.remove('yukleniyor');$('#acilis').classList.add('bitti')},Math.max(900,2600-(performance.now()-t0)));
+  const goster=y=>{$$('.ayuzde').forEach(e=>e.textContent=t('Koku yayılıyor…')+' %'+y);$('#acilis').style.setProperty('--y',y+'%')};
+  (async()=>{
+    const r=await fetch(kaynak); if(!r.ok) throw 0;
+    const top=+r.headers.get('content-length')||0, rd=r.body.getReader(), par=[]; let n=0;
+    for(;;){const {done,value}=await rd.read(); if(done)break; par.push(value); n+=value.length; if(top)goster(Math.min(99,Math.floor(n/top*100)))}
+    goster(100);
+    v.src=URL.createObjectURL(new Blob(par,{type:'video/mp4'}));
+    v.addEventListener('loadeddata',ac,{once:true});
+  })().catch(()=>{v.src=kaynak;ac()});   // indirme bozulursa video akışla açılır
   let hedef=0, beklemede=false, istekZamani=0;
   v.addEventListener('seeked',()=>beklemede=false);
   v.addEventListener('loadeddata',()=>beklemede=false);
