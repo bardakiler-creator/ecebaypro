@@ -1,10 +1,9 @@
-// Dil desteği: TR (asıl), EN, RU. Sayfa ?lang=en / ?lang=ru ile açılır; seçim hatırlanır; ilk ziyarette tarayıcı dili esas alınır.
+// Dil desteği: TR (asıl), EN, RU. Sayfa ?lang=en / ?lang=ru ile açılır; seçim hatırlanır; ilk ziyarette her zaman Türkçe açılır.
 // SOZ: Türkçe metin -> [İngilizce, Rusça]. Marka ve koku adları çevrilmez.
 const DIL = (() => {
   const q = new URLSearchParams(location.search).get('lang');
   const kayit = (() => { try { return localStorage.getItem('dil') } catch (e) { return null } })();
-  const tarayici = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-  const d = ['tr', 'en', 'ru'].includes(q) ? q : ['tr', 'en', 'ru'].includes(kayit) ? kayit : (tarayici === 'en' || tarayici === 'ru') ? tarayici : 'tr';
+  const d = ['tr', 'en', 'ru'].includes(q) ? q : ['tr', 'en', 'ru'].includes(kayit) ? kayit : 'tr';
   try { if (q) localStorage.setItem('dil', d) } catch (e) {}
   return d;
 })();
